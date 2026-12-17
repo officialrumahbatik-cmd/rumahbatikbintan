@@ -64,7 +64,10 @@ class TranslationReviewTest extends TestCase
 
         $this->get('/en')->assertOk()->assertSee('A new title for visitors')->assertDontSee('Old English title');
         $this->get('/zh')->assertOk()->assertSee('面向游客的新标题');
-        $this->get('/admin')->assertOk()->assertViewHas('translationAlerts', [])->assertDontSee('data-translation-alert', false);
+        $response = $this->get('/admin')->assertOk()->assertViewHas('translationAlerts', []);
+        $document = new \DOMDocument;
+        $document->loadHTML('<?xml encoding="utf-8" ?>'.$response->getContent(), LIBXML_NOERROR | LIBXML_NOWARNING | LIBXML_NONET);
+        $this->assertSame(0, (new \DOMXPath($document))->query('//*[@data-translation-alert]')->length);
     }
 
     public function test_missing_translations_stay_empty_in_the_editor_and_are_not_created_from_indonesian_fallbacks(): void
@@ -92,7 +95,7 @@ class TranslationReviewTest extends TestCase
         SiteContent::updateOrCreate(['key' => 'hero_title'], ['value' => 'Judul Indonesia baru untuk pengunjung']);
         foreach ($originals as $locale => $original) {
             $this->get('/admin?translations=1&translation_locale='.$locale.'&translation_group=Beranda')->assertOk()
-                ->assertSee($original)->assertSee('The previous translation is displayed for review. Please review this translation and save before using it again.')
+                ->assertSee($original)->assertSee('Periksa terjemahan lama ini agar sesuai dengan teks Indonesia terbaru.')
                 ->assertSee('name="reviewed[hero_title]"', false);
             $this->get('/'.$locale)->assertOk()->assertSee('Judul Indonesia baru untuk pengunjung')->assertDontSee($original);
         }

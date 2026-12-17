@@ -15,17 +15,5 @@
 .main-navbar .container { overflow: visible !important; }
 .site-header-language { flex-shrink: 0; margin-left: 14px; }
 html[lang="zh-Hans"] body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; }
-.translation-form { max-width: 900px; }
-.translation-selectors { display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 24px; }
-.translation-selectors > div { flex: 1 1 220px; }
-.translation-field { padding: 18px 0; border-bottom: 1px solid #e5e7eb; }
-.translation-source { color: #69717a; font-size: 13px; line-height: 1.7; white-space: pre-line; margin-bottom: 10px; }
-.translation-field textarea { width: 100%; min-height: 85px; }
-.translation-notice { display: flex; align-items: flex-start; gap: 10px; margin: 0 0 12px; padding: 12px 14px; border: 1px solid #fecaca; border-inline-start: 4px solid #dc2626; border-radius: 8px; background: #fef2f2; color: #991b1b; font-size: 12px; line-height: 1.65; overflow-wrap: anywhere; }
-.translation-notice > i { flex-shrink: 0; margin-top: 3px; font-size: 16px; }
-.translation-notice > div { min-width: 0; }
-.translation-notice strong { display: block; font-size: 13px; font-weight: 700; }
-.translation-notice p { margin: 0; }
-.translation-notice strong + p { margin-top: 3px; }
 @media (max-width: 1199.98px) { .site-header-language { margin-left: auto; margin-right: 14px; } }
 @media (prefers-reduced-motion: reduce) { .site-language-menu summary { transition: none; } }

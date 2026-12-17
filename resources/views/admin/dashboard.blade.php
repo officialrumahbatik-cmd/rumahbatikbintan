@@ -543,6 +543,7 @@
     <link rel="stylesheet" href="{{ asset('css/admin-batik-information.css') }}">
     <link rel="stylesheet" href="{{ asset('css/site-language.css') }}">
     <link rel="stylesheet" href="{{ asset('css/visitor-feedback.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/admin-site-translations.css') }}">
     <script src="{{ asset('js/admin-site-translations.js') }}" defer></script>
 </head>
 <body>
@@ -2093,6 +2094,8 @@
         };
 
         function switchTab(tabId) {
+            const translationAlert = document.querySelector('[data-translation-alert]');
+            if (translationAlert) translationAlert.hidden = tabId === 'sec-translations';
             if (tabId !== 'sec-translations') {
                 const url = new URL(window.location.href);
                 ['translations', 'translation_locale', 'translation_group'].forEach(key => url.searchParams.delete(key));

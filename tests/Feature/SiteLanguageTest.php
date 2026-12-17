@@ -169,7 +169,7 @@ class SiteLanguageTest extends TestCase
         ])->assertRedirect();
         SiteContent::updateOrCreate(['key' => 'hero_title'], ['value' => 'Judul Indonesia terbaru']);
         $this->get('/en')->assertOk()->assertSee('Judul Indonesia terbaru')->assertDontSee('Old English title');
-        $this->get('/admin?translations=1&translation_locale=en')->assertOk()->assertSee('Please review this translation and save before using it again.');
+        $this->get('/admin?translations=1&translation_locale=en')->assertOk()->assertSee('Periksa terjemahan lama ini agar sesuai dengan teks Indonesia terbaru.');
         $this->post(route('admin.translations.update'), [
             '_translation_locale' => 'en', '_translation_group' => 'Beranda', 'translations' => ['hero_title' => ''],
             'source_hashes' => $this->sourceHashes('hero_title'),

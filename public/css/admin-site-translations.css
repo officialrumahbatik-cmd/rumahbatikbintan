@@ -1,0 +1,80 @@
+/* Admin-only translation editor; public language controls stay in site-language.css. */
+[data-translation-editor] [hidden] { display: none !important; }
+.card-custom.translation-editor-card { overflow: visible; }
+.translation-editor-card > .card-header-custom { border-radius: var(--radius-md) var(--radius-md) 0 0; }
+.translation-form { max-width: none; }
+.translation-summary { margin: 0 0 20px; color: #454b52; font-size: 13px; line-height: 1.7; }
+.translation-summary strong { color: #80502b; }
+.translation-summary small { display: block; color: #626a73; font-size: 11px; }
+.translation-count-hint { margin: -4px 0 16px; color: #626a73; font-size: 11px; line-height: 1.7; }
+.translation-actions { margin-bottom: 20px; padding: 16px 0; border-block: 1px solid #e5e7eb; }
+.translation-actions h6 { margin: 0 0 10px; font-size: 12px; font-weight: 600; }
+.translation-actions ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 24px; padding: 0; margin: 0; list-style: none; }
+.translation-actions a { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; min-height: 32px; padding: 5px 0; color: #80502b; font-size: 12px; text-decoration: none; }
+.translation-actions a:hover > span:first-child, .translation-actions a:focus-visible > span:first-child { text-decoration: underline; }
+.translation-actions a[aria-current] > span:first-child { font-weight: 700; }
+.translation-actions a > span:first-child { overflow-wrap: anywhere; }
+.translation-action-count { flex-shrink: 0; color: #991b1b; font-size: 11px; }
+.translation-actions p { margin: 0; color: #31634c; font-size: 12px; }
+.translation-selectors { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 1fr); align-items: end; gap: 20px; margin-bottom: 14px; }
+.translation-languages, .translation-filters { min-width: 0; border: 0; padding: 0; margin: 0; }
+.translation-languages legend, .translation-filters legend { float: none; width: auto; margin: 0 0 8px; font-size: 12px; font-weight: 600; }
+.translation-languages { display: flex; flex-wrap: wrap; gap: 8px; }
+.translation-language { position: relative; display: flex; cursor: pointer; }
+.translation-language input { position: absolute; width: 1px; height: 1px; opacity: 0; clip-path: inset(50%); }
+.translation-language > span { display: flex; flex-direction: column; justify-content: center; gap: 2px; min-height: 46px; padding: 8px 16px; border: 1px solid #d8dce0; border-radius: 7px; color: #454b52; font-size: 13px; font-weight: 600; }
+.translation-language small { font-size: 10px; font-weight: 400; }
+.translation-language input:checked + span { border-color: #b45309; background: #fff4e6; color: #8a400b; }
+.translation-language input:focus-visible + span { outline: 3px solid #b45309; outline-offset: 3px; }
+.translation-group-picker { min-width: 0; }
+.translation-group-picker select { width: 100%; min-height: 46px; font-size: 13px; }
+.translation-help { margin-bottom: 24px; color: #626a73; font-size: 12px; line-height: 1.8; }
+.translation-help summary { width: fit-content; cursor: pointer; color: #80502b; }
+.translation-help ul { max-width: 80ch; margin: 10px 0 0; padding-left: 20px; }
+.translation-tools { display: grid; grid-template-columns: minmax(180px, 1fr) auto; align-items: end; gap: 12px 24px; padding-bottom: 20px; border-bottom: 1px solid #e5e7eb; }
+.translation-search { min-width: 0; }
+.translation-search input { min-height: 42px; font-size: 13px; }
+.translation-filters label { display: inline-flex; align-items: center; gap: 6px; min-height: 42px; margin-right: 14px; color: #454b52; font-size: 12px; cursor: pointer; }
+.translation-filters input, .translation-review input { flex-shrink: 0; width: 16px; height: 16px; accent-color: #b45309; }
+.translation-result-count { grid-column: 1 / -1; margin: 0; color: #6b7280; font-size: 11px; }
+.translation-section { min-width: 0; margin-top: 30px; }
+.translation-section > h3 { margin: 0; padding-bottom: 12px; border-bottom: 2px solid #e4d6c6; font-size: 15px; font-weight: 700; line-height: 1.6; overflow-wrap: anywhere; }
+.translation-section-count { display: inline-block; margin-left: 12px; color: #80502b; font-size: 11px; font-weight: 500; white-space: nowrap; }
+.translation-field { min-width: 0; padding: 22px 0; border-bottom: 1px solid #e5e7eb; }
+.translation-field-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 14px; }
+.translation-field-heading > label { margin: 0; font-size: 13px; font-weight: 600; }
+.translation-status { display: inline-flex; align-items: center; min-height: 24px; padding: 3px 8px; border-radius: 5px; font-size: 10px; font-weight: 600; }
+.translation-status-current { color: #31634c; background: #edf6ef; }
+.translation-status-missing { color: #854d0e; background: #fff4d6; }
+.translation-status-outdated { color: #991b1b; background: #fee2e2; }
+.translation-dirty { color: #80502b; font-size: 10px; }
+.translation-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; }
+.translation-source, .translation-target { min-width: 0; }
+.translation-column-label { display: block; margin-bottom: 8px; color: #626a73; font-size: 11px; font-weight: 500; }
+.translation-source { margin: 0; color: #454b52; font-size: 13px; line-height: 1.8; white-space: normal; }
+.translation-source p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.translation-source details { margin-top: 10px; }
+.translation-source summary { color: #80502b; font-size: 12px; cursor: pointer; }
+.translation-source details p { margin-top: 10px; }
+.translation-field textarea { width: 100%; min-height: 132px; font-size: 13px; line-height: 1.8; resize: vertical; }
+.translation-inline-note { margin: 0 0 10px; padding-left: 10px; border-left: 3px solid; font-size: 12px; line-height: 1.7; }
+.translation-inline-note-outdated { color: #991b1b; border-color: #dc2626; }
+.translation-inline-note-missing { color: #854d0e; border-color: #d49a24; }
+.translation-review { display: flex; align-items: flex-start; gap: 8px; margin-top: 12px; color: #626a73; font-size: 12px; line-height: 1.7; cursor: pointer; }
+.translation-review input { margin-top: 3px; }
+.translation-empty { padding: 32px 0; margin: 0; color: #626a73; font-size: 13px; }
+.translation-savebar { position: sticky; bottom: 12px; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 24px; padding: 14px 16px; border: 1px solid #e4d6c6; border-radius: 8px; background: #fffdf9; box-shadow: 0 4px 20px #1e222910; }
+.translation-savebar strong { display: block; font-size: 12px; font-weight: 600; }
+.translation-savebar small { display: block; margin-top: 4px; color: #626a73; font-size: 11px; }
+.translation-savebar button { flex-shrink: 0; }
+.translation-savebar button:disabled { opacity: .5; cursor: default; }
+@media (max-width: 1100px) {
+    .translation-tools { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 767.98px) {
+    .translation-actions ul { grid-template-columns: minmax(0, 1fr); }
+    .translation-selectors, .translation-columns { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .translation-section { margin-top: 24px; }
+    .translation-savebar { bottom: 8px; flex-direction: column; align-items: stretch; gap: 12px; padding: 12px; }
+    .translation-savebar button { justify-content: center; width: 100%; }
+}

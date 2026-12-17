@@ -95,6 +95,7 @@ class SiteLanguage
                     if (self::translationStatus($key, $source, $locale, $saved, $catalogue) !== 'current') {
                         $alerts[$locale] ??= ['label' => $language['label'], 'count' => 0, 'group' => $group];
                         $alerts[$locale]['count']++;
+                        $alerts[$locale]['groups'][$group] = ($alerts[$locale]['groups'][$group] ?? 0) + 1;
                     }
                 }
             }
@@ -166,10 +167,17 @@ class SiteLanguage
             $group = match (true) {
                 str_starts_with($key, 'feedback_') => 'Ulasan pengunjung',
                 str_starts_with($key, 'process_') => 'Tahap workshop',
-                str_starts_with($key, 'workshop'), str_starts_with($key, 'natural_'), str_starts_with($key, 'dye_') => 'Workshop & pewarna',
+                str_starts_with($key, 'natural_'), str_starts_with($key, 'dye_') => 'Pewarna alami',
+                str_starts_with($key, 'workshop') => 'Paket workshop',
+                str_starts_with($key, 'profile_') => 'Profil sanggar',
+                str_starts_with($key, 'partnership_'), str_starts_with($key, 'values_'), str_starts_with($key, 'visi_'), str_starts_with($key, 'misi_'), str_starts_with($key, 'haki_') => 'Kemitraan & nilai sanggar',
+                str_starts_with($key, 'product'), str_starts_with($key, 'custom_order_') => 'Produk',
+                str_starts_with($key, 'event'), str_starts_with($key, 'experience_'), str_starts_with($key, 'batik_experience_') => 'Kegiatan',
+                str_starts_with($key, 'gallery_') => 'Galeri',
                 str_starts_with($key, 'stamp_'), str_starts_with($key, 'manes_'), str_starts_with($key, 'motif_'), str_starts_with($key, 'batik_'), str_starts_with($key, 'bintan_') => 'Belajar Batik & motif',
                 str_starts_with($key, 'faq_') => 'Tanya jawab',
-                str_starts_with($key, 'product_'), str_starts_with($key, 'event_'), str_starts_with($key, 'gallery_'), str_starts_with($key, 'experience_') => 'Produk, kegiatan & galeri',
+                str_starts_with($key, 'contact_') => 'Kontak',
+                str_starts_with($key, 'nav_') => 'Navigasi',
                 default => 'Beranda',
             };
             $groups[$group][$key] = $source;
